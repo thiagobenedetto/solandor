@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Solandor · Simulador de heróis</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<main>
+<h1>Simulador de heróis</h1>
+<p class="sub">Solandor <span id="versao">v1.48.0</span> · usa o mesmo motor de luta do jogo. Nada é salvo: o que você colar fica só nesta aba.</p>
+
+<label for="codigo">1. Cole o pacote do herói (ou só a seção P6, com os blocos de código)</label>
+<textarea id="codigo" rows="12" spellcheck="false" placeholder="```gdscript&#10;{&quot;id&quot;: &quot;...&quot;, ...},&#10;```"></textarea>
+
+<div class="linha">
+  <div>
+    <label for="posicao">2. Posição do herói</label>
+    <select id="posicao">
+      <option value="1">1 · frente (quem mais apanha)</option>
+      <option value="2" selected>2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+  </div>
+  <div>
+    <label for="lutas">Lutas por cenário</label>
+    <input id="lutas" type="number" min="10" max="500" step="10" value="50">
+  </div>
+</div>
+
+<label>3. Time (3 companheiros)</label>
+<div class="linha">
+  <select id="comp1" class="heroi"></select>
+  <select id="comp2" class="heroi"></select>
+  <select id="comp3" class="heroi"></select>
+</div>
+
+<label>4. Comparar com (opcional, até 3: rodam no mesmo lugar do herói novo)</label>
+<div class="linha">
+  <select id="cmp1" class="heroi opc"></select>
+  <select id="cmp2" class="heroi opc"></select>
+  <select id="cmp3" class="heroi opc"></select>
+</div>
+
+<label>5. Cenários</label>
+<div class="caixas" id="cenarios">
+  <label><input type="checkbox" value="hell57" checked> Campanha 5-7 Hell</label>
+  <label><input type="checkbox" value="masm10" checked> Masmorra andar 10</label>
+  <label><input type="checkbox" value="masm11" checked> Masmorra andar 11</label>
+  <label><input type="checkbox" value="masm12"> Masmorra andar 12</label>
+  <label><input type="checkbox" value="arena" checked> Arena (Imperatriz Natt)</label>
+</div>
+
+<button id="rodar" disabled>Carregando o jogo...</button>
+<p id="progresso" class="progresso">Carregando o motor do jogo (uns 60 MB na primeira vez)...</p>
+<p class="aviso">Deixe esta aba aberta e visível enquanto roda: o navegador pausa abas escondidas.</p>
+
+<label for="saida">6. Resultado (copie e cole no pacote, seção P9)</label>
+<textarea id="saida" rows="16" readonly spellcheck="false"></textarea>
+<button id="copiar">Copiar resultado</button>
+
+<canvas id="canvas" width="2" height="2"></canvas>
+</main>
+<script src="dados.js"></script>
+<script src="../index.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>

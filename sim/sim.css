@@ -1,0 +1,19 @@
+body{margin:0;background:#15121c;color:#eee6d2;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{color:#f0c060;margin:4px 0 2px;font-size:28px}
+.sub{color:#b9aec8;margin:0 0 18px;font-size:14px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea,select,input{width:100%;box-sizing:border-box;background:#221c2e;color:#eee6d2;border:1px solid #4a3d63;border-radius:8px;padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace}
+select,input{font-family:inherit;font-size:15px}
+.linha{display:flex;gap:10px}
+.linha>*{flex:1}
+.caixas{display:flex;flex-wrap:wrap;gap:6px 18px}
+.caixas label{font-weight:400;margin:0;display:flex;gap:6px;align-items:center}
+.caixas input{width:auto}
+button{margin-top:18px;background:#f0c060;color:#1c1424;border:0;border-radius:10px;padding:14px 22px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+button:disabled{background:#5a5068;color:#cfc6dc;cursor:default}
+#copiar{background:#7b3fa0;color:#fff;margin-top:10px}
+.progresso{color:#f0c060;min-height:1.4em}
+.aviso{color:#9a8fae;font-size:13px;margin-top:-6px}
+#canvas{position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0}
+@media (max-width:600px){.linha{flex-direction:column;gap:6px}}
